@@ -1,0 +1,44 @@
+:root {
+    color-scheme: dark;
+}
+
+html,
+body {
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    background-color: #000;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+}
+
+#canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 640px;
+    height: 960px;
+    touch-action: none;
+    outline: none;
+}
+
+/* Fullscreen input shield, shown while the game is externally paused. */
+#block_game {
+    position: fixed;
+    inset: 0;
+    background-color: transparent;
+}
+
+/**************** FONTS ****************/
+
+@font-face {
+    font-family: "cosmic_cuberegular";
+    src: url("cosmic-cube-webfont.woff2") format("woff2");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}

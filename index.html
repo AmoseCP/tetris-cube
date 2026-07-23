@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="description" content="经典俄罗斯方块 — 基于 HTML5 Canvas 与 CreateJS 的网页小游戏">
+    <title>Tetris — 经典俄罗斯方块</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/main.css">
+    <script src="js/createjs-2015.11.26.min.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+    <canvas id="canvas" width="960" height="1440"></canvas>
+
+    <!-- Fullscreen shield used by the CTL-Arcade pause API to block input. -->
+    <div id="block_game" hidden></div>
+
+    <script>
+        window.addEventListener("DOMContentLoaded", () => {
+            const oMain = new CMain({
+                level_up_lines: 10,                      // lines needed for a level up
+                score_line: [40, 100, 300, 1200],        // score for 1/2/3/4 cleared lines
+                blocks_occurence: [19, 19, 19, 12, 12, 7, 11], // spawn weight per block type
+                start_refresh_game: 1,                   // seconds per fall step at level 1
+                min_refresh_game: 0.05,                  // fastest fall step (max game speed)
+                step_decrease_refresh_game: 0.25,        // fall-step decrease per level up
+                num_levels_for_ads: 3                    // games played before an ad break
+            });
+
+            const bCtlArcade = getParamValue("ctl-arcade") === "true";
+
+            oMain.addEventListener("start_session", () => {
+                if (bCtlArcade) parent.__ctlArcadeStartSession();
+            });
+            oMain.addEventListener("end_session", () => {
+                if (bCtlArcade) parent.__ctlArcadeEndSession();
+            });
+            oMain.addEventListener("start_level", (evt) => {
+                if (bCtlArcade) parent.__ctlArcadeStartLevel({ level: evt.detail });
+            });
+            oMain.addEventListener("end_level", (evt) => {
+                if (bCtlArcade) parent.__ctlArcadeEndLevel({ level: evt.detail });
+            });
+            oMain.addEventListener("restart_level", (evt) => {
+                if (bCtlArcade) parent.__ctlArcadeRestartLevel({ level: evt.detail });
+            });
+            oMain.addEventListener("save_score", (evt) => {
+                if (bCtlArcade) parent.__ctlArcadeSaveScore({ score: evt.detail });
+            });
+
+            sizeHandler();
+        });
+    </script>
+</body>
+</html>
