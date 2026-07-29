@@ -81,7 +81,7 @@ const TEXT_GAMEOVER = "GAME OVER";
 const TEXT_HOW_TO_PLAY = "HOW TO PLAY";
 const TEXT_ARE_SURE = "ARE YOU SURE?";
 const TEXT_CREDITS_DEVELOPED = "DEVELOPED BY";
-const TEXT_LINK1 = "WWW.CODETHISLAB.COM";
+const TEXT_LINK1 = "@Amose Ding";
 
 /* Gameplay settings — assigned from the options object passed to CMain. */
 let LEVEL_UP_LINES;
