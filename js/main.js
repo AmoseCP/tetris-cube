@@ -842,6 +842,17 @@ class CMain extends EventTarget {
     }
 
     _initContainer() {
+        /* CreateJS hit-testing calls getImageData on this internal canvas every
+           mouseover tick; recreate it with willReadFrequently to keep the
+           readbacks on the CPU path (its own getContext ignores the hint). */
+        const oHitCanvas = document.createElement("canvas");
+        oHitCanvas.width = oHitCanvas.height = 1;
+        const oHitContext = oHitCanvas.getContext("2d", { willReadFrequently: true });
+        if (oHitContext) {
+            createjs.DisplayObject._hitTestCanvas = oHitCanvas;
+            createjs.DisplayObject._hitTestContext = oHitContext;
+        }
+
         s_oCanvas = document.getElementById("canvas");
         s_oStage = new createjs.Stage(s_oCanvas);
         s_oStage.preventSelection = false;
