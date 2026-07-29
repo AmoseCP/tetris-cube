@@ -873,10 +873,11 @@ class CMain extends EventTarget {
     _initAudioUnlock() {
         const fnUnlock = () => {
             const oCtx = createjs.WebAudioPlugin && createjs.WebAudioPlugin.context;
-            if (oCtx && oCtx.state === "suspended") {
-                oCtx.resume();
+            if (oCtx && oCtx.state !== "running") {
+                oCtx.resume().then(() => this._startSoundtrack()).catch(() => {});
+            } else {
+                this._startSoundtrack();
             }
-            this._startSoundtrack();
         };
         document.addEventListener("pointerdown", fnUnlock, { once: true });
         document.addEventListener("keydown", fnUnlock, { once: true });
@@ -884,6 +885,12 @@ class CMain extends EventTarget {
 
     _startSoundtrack() {
         if (this._iState === STATE_LOADING || s_oSoundTrack) {
+            return;
+        }
+        /* Playing on a suspended context only triggers Chrome's autoplay
+           warning: wait for the first-gesture unlock to resume it instead. */
+        const oCtx = createjs.WebAudioPlugin && createjs.WebAudioPlugin.context;
+        if (oCtx && oCtx.state !== "running") {
             return;
         }
         s_oSoundTrack = createjs.Sound.play("soundtrack", { loop: -1 });
